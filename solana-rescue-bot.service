@@ -1,0 +1,26 @@
+[Unit]
+Description=Solana Token Rescue Bot
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/solana-rescue-bot
+ExecStart=/usr/bin/node /home/ubuntu/solana-rescue-bot/dist/index.js
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/solana-rescue-bot/output.log
+StandardError=append:/var/log/solana-rescue-bot/error.log
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/home/ubuntu/solana-rescue-bot
+
+# Environment
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
